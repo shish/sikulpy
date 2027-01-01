@@ -99,7 +99,7 @@ class Robot:
 
     @staticmethod
     def screenSize() -> tuple[int, int, int, int]:
-        with mss.mss() as sct:
+        with mss.MSS() as sct:
             return 0, 0, sct.monitors[0]["width"], sct.monitors[0]["height"]
 
     @staticmethod
