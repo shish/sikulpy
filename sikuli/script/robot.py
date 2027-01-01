@@ -113,18 +113,17 @@ class Robot:
             )
             data = PILImage.frombytes("RGB", sct_img.size, sct_img.bgra, "raw", "BGRX")
 
-        if bbox:
-            if data.size[0] == bbox[2] * 2:
-                log.debug("Captured image is double size, shrinking")
-                data = data.resize((data.size[0] // 2, data.size[1] // 2))
-            elif data.size[0] != bbox[2]:
-                log.warning(
-                    "Captured image is different size than we expected (%dx%d vs %dx%d)",
-                    data.size[0],
-                    data.size[1],
-                    bbox[2],
-                    bbox[3],
-                )
+        if data.size[0] == bbox[2] * 2:
+            log.debug("Captured image is double size, shrinking")
+            data = data.resize((data.size[0] // 2, data.size[1] // 2))
+        elif data.size[0] != bbox[2]:
+            log.warning(
+                "Captured image is different size than we expected (%dx%d vs %dx%d)",
+                data.size[0],
+                data.size[1],
+                bbox[2],
+                bbox[3],
+            )
 
         log.info("capture(%r) [%.3fs]", bbox, time() - _start)
         return Image(data)
