@@ -22,6 +22,7 @@ Homepage = "https://github.com/shish/sikulpy"
 dev = [
     "ruff",
     "ty",
+    "pytest",
     "pytest-cov",
     "pytest-ruff",
     "pytest-ty",
@@ -32,8 +33,17 @@ dev = [
 [tool.setuptools]
 py-modules = ["sikuli"]
 
-[tool.pytest.ini_options]
-addopts = "--cov --cov-report term-missing --cov-fail-under 40 --ty --ruff --ruff-format"
+[tool.pytest]
+addopts = [
+    "--cov",
+    "--cov-report",
+    "term-missing",
+    "--cov-fail-under",
+    "40",
+    "--ty",
+    "--ruff",
+    "--ruff-format",
+]
 
 [tool.coverage.run]
 source = ["sikuli"]
