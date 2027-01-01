@@ -20,22 +20,16 @@ jobs:
       matrix:
         python-version: ["3.13"]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install system dependencies
-        run: |
-          sudo apt-get install -y libxtst-dev xvfb
-      - name: Install python dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install --group dev -e .
-      - name: Test with pytest
-        run: |
-          xvfb-run --auto-servernum pytest
+      - run: sudo apt update
+      - run: sudo apt install -y libxtst-dev xvfb
+      - run: python -m pip install --upgrade pip
+      - run: pip install --group dev -e .
+      - run: xvfb-run --auto-servernum pytest
 
   format:
     runs-on: ubuntu-24.04
